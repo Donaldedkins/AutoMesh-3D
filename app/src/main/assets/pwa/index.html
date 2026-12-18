@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0C10" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <title>AutoMesh 3D — Car Mesh Studio</title>
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --surface: #12161E;
+      --elevated: #191F2B;
+      --cyan: #00E5FF;
+      --emerald: #00E676;
+      --amber: #FFB300;
+      --text: #F0F4F8;
+      --muted: #94A3B8;
+      --border: #2D3648;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    header h1 { font-size: 18px; letter-spacing: -0.02em; }
+    header span { font-size: 11px; color: var(--cyan); font-family: monospace; }
+    main { flex: 1; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+    .viewport-wrap { position: relative; min-height: 300px; background: radial-gradient(circle at 50% 40%, #161d29, #0a0c10); }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .hud {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; pointer-events: none;
+    }
+    .pill {
+      pointer-events: auto;
+      background: rgba(18, 22, 30, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-family: monospace;
+    }
+    .sheet {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 14px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 52dvh;
+      overflow-y: auto;
+    }
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+      cursor: pointer;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+    .slot.filled { border-color: var(--emerald); }
+    .slot.required { border-style: dashed; border-color: var(--cyan); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--cyan); color: #002026; border-color: var(--cyan); flex: 1; }
+    input[type="range"] { flex: 1; accent-color: var(--cyan); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>AutoMesh 3D</h1>
+      <span>4GB-RAM-SAFE PWA STUDIO</span>
+    </div>
+    <span id="poly-badge">0 TRIS</span>
+  </header>
+  <main>
+    <div class="viewport-wrap">
+      <iframe id="viewport-frame" src="viewer.html" title="3D Studio Viewport"></iframe>
+      <div class="hud">
+        <div class="pill" id="engine-badge">CLOUD AI: tencent/Hunyuan3D-2mv</div>
+        <div class="pill" id="status-badge">Ready (0/4 req)</div>
+      </div>
+    </div>
+    <section class="sheet">
+      <div class="slots" id="slot-grid"></div>
+      <div class="row">
+        <label style="font-size:12px;color:var(--muted)">Reflectivity</label>
+        <input type="range" id="refl-slider" min="0" max="1" step="0.05" value="0.65" />
+        <button id="mode-pbr">PBR</button>
+        <button id="mode-clay">Clay</button>
+        <button id="mode-wire">Wire</button>
+      </div>
+      <div class="row">
+        <button class="primary" id="btn-generate">Generate 3D Mesh</button>
+        <button id="btn-export-glb" disabled>Export .GLB</button>
+      </div>
+    </section>
+  </main>
+  <input type="file" id="file-picker" accept="image/*" hidden />
+  <script type="module" src="app.js"></script>
+</body>
+</html>

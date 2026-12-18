@@ -1,0 +1,6 @@
+{
+  "name": "AutoMesh 3D",
+  "description": "Mobile-first, 4GB-RAM-safe 3D car mesh generator with 8-angle capture, Cloud AI & offline voxel reconstruction, and PBR GLB/glTF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

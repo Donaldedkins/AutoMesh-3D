@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">AutoMesh 3D</string>
+    <string name="studio_subtitle">4GB-Safe Mesh Studio</string>
+    <string name="tab_capture">Capture</string>
+    <string name="tab_viewport">3D Studio</string>
+    <string name="tab_export">Export</string>
+    <string name="action_reconstruct">Generate 3D Mesh</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_settings">Engine Settings</string>
+    <string name="camera_permission_rationale">Camera access lets you shoot guided car angles with the alignment grid overlay.</string>
+</resources>
