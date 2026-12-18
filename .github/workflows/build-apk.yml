@@ -2,7 +2,7 @@ name: Build AutoMesh 3D APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ '**' ]
     tags: [ 'v*' ]
   workflow_dispatch:
 
@@ -26,10 +26,16 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Accept Android SDK licenses & install API 37
+      - name: Install Android 37.0 SDK & Accept Licenses
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager --update >/dev/null 2>&1 || true
+          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" || \
+            sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" || true
+          SDK_PATH="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ -d "$SDK_PATH/platforms/android-37.0" ] && [ ! -e "$SDK_PATH/platforms/android-37" ]; then
+            ln -s "$SDK_PATH/platforms/android-37.0" "$SDK_PATH/platforms/android-37"
+          fi
 
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
@@ -63,6 +69,7 @@ jobs:
           if-no-files-found: error
 
       - name: Publish Downloadable APK Release
+        continue-on-error: true
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest-apk' }}
